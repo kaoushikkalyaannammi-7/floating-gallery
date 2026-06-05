@@ -13,7 +13,9 @@ function App() {
 
   const fetchImages=async()=>{
     try{
-      const response=await axios.get("http://localhost:5000/api/images");
+      const response=await await axios.get(
+  "https://floating-gallery-backend.onrender.com/api/images"
+);
 
       const formattedImages=response.data.images.map((img)=>({
         id: img._id,
@@ -45,9 +47,9 @@ const handleUpload = async (e) => {
         formData.append("image", file);
 
         const response = await axios.post(
-          "http://localhost:5000/api/images/upload",
-          formData
-        );
+  "https://floating-gallery-backend.onrender.com/api/images/upload",
+  formData
+);
 
         return {
           id: response.data.image._id,

@@ -41,9 +41,8 @@ export default function ImageModal({ image, selectedImage,  setImage, setSelecte
   const handleDelete = async () => {
     console.log("Deleting:", selectedImage);
   await axios.delete(
-    `http://localhost:5000/api/images/${selectedImage.id}`
-  );
-
+  `https://floating-gallery-backend.onrender.com/api/images/${selectedImage.id}`
+);
   setImage(prev =>
     prev.filter(img => img.id !== selectedImage.id)
   );
